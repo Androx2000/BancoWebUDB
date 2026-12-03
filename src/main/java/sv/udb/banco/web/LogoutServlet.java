@@ -1,6 +1,7 @@
 package sv.udb.banco.web;
 
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -26,6 +27,20 @@ public class LogoutServlet extends HttpServlet {
             LOG.info("Cierre de sesión: {}", sesion.getAttribute(Sesion.USUARIO));
             sesion.invalidate();
         }
+        borrarCookieDeSesion(request, response);
         response.sendRedirect(request.getContextPath() + "/login?salio");
+    }
+
+    /**
+     * Tomcat no borra la cookie al invalidar la sesión. Si quedara, la siguiente visita
+     * a una página protegida se tomaría como "sesión expirada" en vez de "sesión cerrada".
+     */
+    private static void borrarCookieDeSesion(HttpServletRequest request, HttpServletResponse response) {
+        String nombre = request.getServletContext().getSessionCookieConfig().getName();
+        Cookie cookie = new Cookie(nombre == null ? "JSESSIONID" : nombre, "");
+        cookie.setPath(request.getContextPath().isEmpty() ? "/" : request.getContextPath());
+        cookie.setHttpOnly(true);
+        cookie.setMaxAge(0);
+        response.addCookie(cookie);
     }
 }

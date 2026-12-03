@@ -21,6 +21,9 @@
     <c:if test="${param.salio != null}">
         <p class="alerta alerta-ok">Cerró sesión correctamente.</p>
     </c:if>
+    <c:if test="${param.expiro != null}">
+        <p class="alerta alerta-error">Su sesión expiró por inactividad. Ingrese de nuevo.</p>
+    </c:if>
 
     <form method="post" action="${pageContext.request.contextPath}/login">
         <label for="usuario">Usuario</label>

@@ -14,6 +14,7 @@ import java.io.PrintWriter;
 /**
  * Servlet de diagnóstico: confirma que Tomcat carga los servlets y que la lógica
  * de la Fase 2 (servicios y DAO) llega a MySQL. Responde en GET /estado.
+ * Solo lo puede abrir el administrador (ver SeguridadFilter).
  */
 @WebServlet("/estado")
 public class EstadoServlet extends HttpServlet {
