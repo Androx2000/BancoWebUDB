@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuración de Log4J 2 - Banco Académico UDB (Fase 3, web)
+
+  Niveles usados en el sistema:
+    INFO  -> operaciones exitosas (depósito, retiro, transferencia, cliente, cuenta, reportes)
+    WARN  -> operaciones rechazadas por reglas de negocio (saldo insuficiente, cuenta bloqueada...)
+    ERROR -> errores técnicos (base de datos, excepciones inesperadas)
+    FATAL -> el sistema no puede iniciar (sin conexión a MySQL)
+
+  Archivos generados (carpeta logs/ de Tomcat; si no corre en Tomcat, logs/ del directorio actual):
+    logs/banco.log    -> todos los eventos (INFO o superior)
+    logs/errores.log  -> solo ERROR y FATAL, con el detalle de la excepción
+-->
+<Configuration status="WARN">
+    <Properties>
+        <Property name="carpeta">${sys:catalina.base:-.}/logs</Property>
+        <Property name="patron">%d{yyyy-MM-dd HH:mm:ss} [%-5level] %c{1} - %msg%n</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Consola" target="SYSTEM_OUT">
+            <PatternLayout pattern="${patron}"/>
+        </Console>
+
+        <RollingFile name="ArchivoGeneral"
+                     fileName="${carpeta}/banco.log"
+                     filePattern="${carpeta}/banco-%d{yyyy-MM-dd}-%i.log">
+            <PatternLayout pattern="${patron}" charset="UTF-8"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="1 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+
+        <RollingFile name="ArchivoErrores"
+                     fileName="${carpeta}/errores.log"
+                     filePattern="${carpeta}/errores-%d{yyyy-MM-dd}-%i.log">
+            <PatternLayout pattern="${patron}" charset="UTF-8"/>
+            <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="1 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="5"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- Clases del sistema -->
+        <Logger name="sv.udb.banco" level="INFO" additivity="false">
+            <AppenderRef ref="Consola"/>
+            <AppenderRef ref="ArchivoGeneral"/>
+            <AppenderRef ref="ArchivoErrores"/>
+        </Logger>
+
+        <!-- Librerías de terceros: solo advertencias -->
+        <Root level="WARN">
+            <AppenderRef ref="Consola"/>
+            <AppenderRef ref="ArchivoGeneral"/>
+        </Root>
+    </Loggers>
+</Configuration>
