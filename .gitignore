@@ -7,3 +7,6 @@ src/main/resources/db.properties
 # IntelliJ
 .idea/
 *.iml
+
+# Logs de Log4J si se ejecuta fuera de Tomcat
+logs/
