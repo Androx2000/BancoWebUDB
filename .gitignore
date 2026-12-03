@@ -1,0 +1,9 @@
+# Compilados de Maven
+target/
+
+# Clave de MySQL de cada quien: no se sube
+src/main/resources/db.properties
+
+# IntelliJ
+.idea/
+*.iml
