@@ -1,0 +1,81 @@
+/* Estilos comunes del Banco Académico UDB (web) */
+:root {
+    --primario: #0b4f8a;
+    --primario-oscuro: #083a66;
+    --fondo: #f3f5f8;
+    --texto: #1f2933;
+    --borde: #d3d9e0;
+    --error: #b42318;
+    --error-fondo: #fdecea;
+    --ok: #146c2e;
+    --ok-fondo: #e6f4ea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* ---- Encabezado de páginas con sesión ---- */
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem 1.5rem;
+    background: var(--primario);
+    color: #fff;
+}
+.encabezado .marca { font-weight: 700; margin-right: auto; }
+.encabezado form { margin: 0; }
+
+.contenido { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+
+/* ---- Login ---- */
+.pagina-login {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+.tarjeta {
+    width: 100%;
+    max-width: 360px;
+    padding: 2rem;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+.tarjeta h1 { margin: 0; font-size: 1.4rem; color: var(--primario); }
+.subtitulo { margin: .25rem 0 1.5rem; color: #52606d; }
+
+/* ---- Formularios ---- */
+label { display: block; margin: 1rem 0 .3rem; font-weight: 600; }
+input, select {
+    width: 100%;
+    padding: .6rem;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font: inherit;
+}
+button {
+    padding: .6rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--primario);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+button:hover { background: var(--primario-oscuro); }
+form > button[type="submit"] { width: 100%; margin-top: 1.5rem; }
+.boton-secundario { width: auto; background: transparent; border: 1px solid #fff; }
+.encabezado .boton-secundario { margin-top: 0; }
+
+/* ---- Mensajes ---- */
+.alerta { padding: .6rem .8rem; border-radius: 6px; }
+.alerta-error { background: var(--error-fondo); color: var(--error); }
+.alerta-ok { background: var(--ok-fondo); color: var(--ok); }

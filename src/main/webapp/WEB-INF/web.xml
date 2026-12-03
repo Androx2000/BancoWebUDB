@@ -11,8 +11,18 @@
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
 
-    <!-- La sesión expira tras 20 minutos sin actividad -->
+    <!-- Formularios y páginas en UTF-8, para que las tildes y la ñ lleguen bien -->
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+
     <session-config>
+        <!-- La sesión expira tras 20 minutos sin actividad -->
         <session-timeout>20</session-timeout>
+        <!-- La cookie de sesión no se puede leer desde JavaScript -->
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <!-- El id de sesión solo viaja en la cookie, nunca en la URL (;jsessionid=...) -->
+        <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 </web-app>

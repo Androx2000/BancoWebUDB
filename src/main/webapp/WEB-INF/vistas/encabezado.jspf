@@ -1,0 +1,13 @@
+<%-- Encabezado común de las páginas con sesión.
+     Uso, al inicio del <body>:  <%@ include file="/WEB-INF/vistas/encabezado.jspf" %>
+     Necesita el taglib "c" declarado en la página que lo incluye. --%>
+<header class="encabezado">
+    <span class="marca">Banco Académico UDB</span>
+    <span class="usuario">
+        <c:out value="${sessionScope.usuario.nombre}"/>
+        <small>(<c:out value="${sessionScope.usuario.rol}"/>)</small>
+    </span>
+    <form method="post" action="${pageContext.request.contextPath}/logout">
+        <button type="submit" class="boton-secundario">Cerrar sesión</button>
+    </form>
+</header>
