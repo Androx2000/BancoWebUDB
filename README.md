@@ -122,6 +122,14 @@ Mis cuentas, mis movimientos y transferencias entre cuentas, solo con las cuenta
 Detalle y preguntas de defensa en [`docs/Modulo_Cliente.md`](docs/Modulo_Cliente.md).
 Rutas: `/cliente/cuentas`, `/cliente/movimientos`, `/cliente/transferir` (usuario de prueba: `ana` / `Cliente123`).
 
+## Módulo Cajero (Yesenia)
+
+Operaciones de ventanilla sobre cualquier cuenta: búsqueda por número, DUI o nombre, depósitos, retiros (con DUI del
+titular), transferencias, saldo e historial, comprobante imprimible y resumen de los movimientos del día.
+Detalle y preguntas de defensa en [`docs/Modulo_Cajero.md`](docs/Modulo_Cajero.md).
+Rutas: `/cajero/inicio`, `/cajero/cuentas`, `/cajero/deposito`, `/cajero/retiro`, `/cajero/transferencia`,
+`/cajero/movimientos`, `/cajero/comprobante` (usuario de prueba: `cajero` / `Cajero123`).
+
 ## Tecnologías
 
 Java 17 · Jakarta Servlet 6.0 / JSP 3.1 · JSTL 3.0 · Apache Tomcat 10.1 · MySQL 8 + Connector/J 8.4 · Log4J 2.24 · Maven
