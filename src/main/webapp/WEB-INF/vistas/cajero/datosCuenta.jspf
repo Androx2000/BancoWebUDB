@@ -1,0 +1,12 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Datos de la cuenta cargada (atributo "cuenta") para que el cajero confirme a quién atiende. --%>
+<div class="ficha">
+    <div><span class="etiqueta">Cuenta</span><strong><c:out value="${cuenta.numero}"/></strong></div>
+    <div><span class="etiqueta">Titular</span><c:out value="${cuenta.cliente.nombreCompleto}"/></div>
+    <div><span class="etiqueta">Tipo</span><c:out value="${cuenta.tipo}"/></div>
+    <div><span class="etiqueta">Estado</span><span class="estado estado-${cuenta.estado.name()}"><c:out value="${cuenta.estado}"/></span></div>
+    <div><span class="etiqueta">Saldo</span><strong><fmt:formatNumber value="${cuenta.saldo}" type="currency" currencySymbol="$"/></strong></div>
+</div>
+<c:if test="${cuenta.estado.name() != 'ACTIVA'}">
+    <div class="alerta alerta-error">La cuenta está <c:out value="${cuenta.estado}"/>: no admite depósitos, retiros ni transferencias.</div>
+</c:if>
