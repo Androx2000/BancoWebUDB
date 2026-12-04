@@ -1,0 +1,32 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%-- Cabecera común de las páginas del módulo Cajero (Yesenia).
+     Cada página define antes: titulo y menu (inicio | cuentas | deposito | retiro | transferencia | movimientos).
+     Reutiliza el encabezado común del proyecto y los estilos generales de tablas/paneles (cliente.css). --%>
+<fmt:setLocale value="en_US" scope="request"/>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${titulo}"/> | Cajero | Banco Académico UDB</title>
+    <link rel="stylesheet" href="${ctx}/css/estilos.css">
+    <link rel="stylesheet" href="${ctx}/css/cliente.css">
+    <link rel="stylesheet" href="${ctx}/css/cajero.css">
+</head>
+<body>
+<%@ include file="/WEB-INF/vistas/encabezado.jspf" %>
+<nav class="menu-cliente menu-cajero">
+    <a href="${ctx}/cajero/inicio" class="${menu == 'inicio' ? 'activo' : ''}">Inicio</a>
+    <a href="${ctx}/cajero/cuentas" class="${menu == 'cuentas' ? 'activo' : ''}">Buscar cuenta</a>
+    <a href="${ctx}/cajero/deposito" class="${menu == 'deposito' ? 'activo' : ''}">Depósito</a>
+    <a href="${ctx}/cajero/retiro" class="${menu == 'retiro' ? 'activo' : ''}">Retiro</a>
+    <a href="${ctx}/cajero/transferencia" class="${menu == 'transferencia' ? 'activo' : ''}">Transferencia</a>
+    <a href="${ctx}/cajero/movimientos" class="${menu == 'movimientos' ? 'activo' : ''}">Movimientos</a>
+</nav>
+<main class="contenido">
+<c:if test="${not empty mensajeTexto}">
+    <div class="alerta alerta-${mensajeTipo}" role="alert"><c:out value="${mensajeTexto}"/></div>
+</c:if>
