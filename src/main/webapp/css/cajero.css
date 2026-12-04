@@ -1,0 +1,57 @@
+/* Estilos del módulo Cajero (Yesenia). Se carga después de estilos.css y cliente.css
+   (de ahí vienen el menú, paneles, tablas, botones y estados). Aquí solo lo propio del cajero. */
+
+.contenido h2 { margin: 1.8rem 0 .8rem; font-size: 1.15rem; color: var(--primario); }
+
+/* buscador: campo y botón en la misma línea */
+.fila-busqueda { display: flex; gap: .5rem; }
+.fila-busqueda input { flex: 1; }
+.fila-busqueda button { white-space: nowrap; }
+.panel.buscador { max-width: 560px; }
+
+/* accesos rápidos del inicio */
+.accesos {
+    display: grid; gap: .8rem; margin: 1rem 0 .5rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.acceso {
+    display: block; text-decoration: none; color: var(--texto);
+    background: #fff; border: 1px solid var(--borde); border-left: 4px solid var(--primario);
+    border-radius: 8px; padding: .9rem 1rem;
+}
+.acceso:hover { background: #eaf1f8; }
+.acceso strong { display: block; color: var(--primario); font-size: 1.05rem; }
+.acceso span { font-size: .85rem; color: #52606d; }
+
+/* ficha con los datos de la cuenta que se está atendiendo */
+.ficha {
+    display: flex; flex-wrap: wrap; gap: .6rem 2rem;
+    background: #fff; border: 1px solid var(--borde); border-radius: 8px;
+    padding: 1rem 1.4rem; margin-bottom: 1.2rem; max-width: 760px;
+}
+.ficha .etiqueta {
+    display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .5px; color: #52606d;
+}
+.ficha + .alerta { margin-bottom: 1.2rem; max-width: 760px; }
+
+.acciones-fila { white-space: nowrap; }
+.acciones-fila .boton { margin-left: .2rem; }
+
+/* comprobante */
+.comprobante {
+    background: #fff; border: 1px dashed #8a97a6; border-radius: 8px;
+    padding: 1.4rem 1.6rem; max-width: 480px;
+}
+.comprobante header { border-bottom: 1px solid var(--borde); padding-bottom: .8rem; margin-bottom: .8rem; }
+.comprobante .banco { font-weight: 700; font-size: 1.15rem; color: var(--primario); }
+.comprobante dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1.2rem; margin: 0; }
+.comprobante dt { color: #52606d; }
+.comprobante dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.comprobante .monto { font-size: 1.3rem; font-weight: 700; }
+
+@media print {
+    .encabezado, .menu-cajero, .no-imprimir, .alerta { display: none !important; }
+    body { background: #fff; }
+    .contenido { margin: 0; }
+    .comprobante { border: 1px solid #000; }
+}
