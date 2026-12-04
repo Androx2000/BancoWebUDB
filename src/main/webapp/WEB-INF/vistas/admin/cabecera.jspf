@@ -1,0 +1,33 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%-- Cabecera común de las páginas del módulo Administrador (Blanca).
+     Cada página define antes: titulo y menu (inicio | clientes | cuentas | reportes | usuarios).
+     Reutiliza el encabezado común del proyecto (usuario, rol y "Cerrar sesión"). --%>
+<fmt:setLocale value="en_US" scope="request"/>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${titulo}"/> | Banco Académico UDB</title>
+    <link rel="stylesheet" href="${ctx}/css/estilos.css">
+    <link rel="stylesheet" href="${ctx}/css/admin.css">
+</head>
+<body>
+<%@ include file="/WEB-INF/vistas/encabezado.jspf" %>
+<nav class="menu-admin">
+    <a href="${ctx}/admin/index.jsp" class="${menu == 'inicio' ? 'activo' : ''}">Inicio</a>
+    <a href="${ctx}/admin/clientes" class="${menu == 'clientes' ? 'activo' : ''}">Clientes</a>
+    <a href="${ctx}/admin/cuentas" class="${menu == 'cuentas' ? 'activo' : ''}">Cuentas</a>
+    <a href="${ctx}/admin/reportes" class="${menu == 'reportes' ? 'activo' : ''}">Reportes</a>
+    <a href="${ctx}/admin/usuarios" class="${menu == 'usuarios' ? 'activo' : ''}">Usuarios</a>
+</nav>
+<main class="contenido ancho">
+<c:if test="${not empty mensajeTexto}">
+    <div class="alerta alerta-${mensajeTipo}" role="alert"><c:out value="${mensajeTexto}"/></div>
+</c:if>
+<c:if test="${not empty mensajeError}">
+    <div class="alerta alerta-error" role="alert"><c:out value="${mensajeError}"/></div>
+</c:if>
