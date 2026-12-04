@@ -116,6 +116,12 @@ Reglas:
 7. **Encabezado común:** `<%@ include file="/WEB-INF/vistas/encabezado.jspf" %>` al inicio del `<body>` (requiere el taglib `c`).
 8. **Git:** trabajar en una rama propia (`blanca/admin`, `yesenia/cajero`, `alan/cliente`) y abrir un Pull Request a `main`. No subir `db.properties`, `target/` ni `.idea/`.
 
+## Módulo Cliente (Alan)
+
+Mis cuentas, mis movimientos y transferencias entre cuentas, solo con las cuentas del propio cliente.
+Detalle y preguntas de defensa en [`docs/Modulo_Cliente.md`](docs/Modulo_Cliente.md).
+Rutas: `/cliente/cuentas`, `/cliente/movimientos`, `/cliente/transferir` (usuario de prueba: `ana` / `Cliente123`).
+
 ## Tecnologías
 
 Java 17 · Jakarta Servlet 6.0 / JSP 3.1 · JSTL 3.0 · Apache Tomcat 10.1 · MySQL 8 + Connector/J 8.4 · Log4J 2.24 · Maven

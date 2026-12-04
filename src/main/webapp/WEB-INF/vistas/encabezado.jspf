@@ -1,3 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
 <%-- Encabezado común de las páginas con sesión.
      Uso, al inicio del <body>:  <%@ include file="/WEB-INF/vistas/encabezado.jspf" %>
      Necesita el taglib "c" declarado en la página que lo incluye. --%>
