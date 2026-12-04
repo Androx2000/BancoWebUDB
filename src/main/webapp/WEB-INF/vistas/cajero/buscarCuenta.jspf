@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Formulario GET para cargar una cuenta por su número. La página define antes "accion" (URL del servlet). --%>
+<form method="get" action="${accion}" class="panel buscador">
+    <label for="cuenta" style="margin-top:0">Número de cuenta</label>
+    <div class="fila-busqueda">
+        <input type="text" id="cuenta" name="cuenta" maxlength="20" required placeholder="AH-2026-000001"
+               value="<c:out value='${cuentaEscrita}'/>" autofocus>
+        <button type="submit">Buscar</button>
+    </div>
+    <div class="ayuda">¿No sabe el número? <a href="${ctx}/cajero/cuentas">Búsquela por DUI o nombre</a>.</div>
+</form>
