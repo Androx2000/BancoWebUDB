@@ -1,0 +1,72 @@
+/* Estilos del módulo Administrador (Blanca). Usa las variables de estilos.css para verse igual que el resto. */
+
+.menu-admin {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    padding: 0 1.5rem;
+    background: var(--primario-oscuro);
+}
+.menu-admin a {
+    color: #fff; text-decoration: none;
+    padding: .55rem .9rem; font-size: .95rem;
+    border-bottom: 3px solid transparent;
+}
+.menu-admin a:hover { background: rgba(255,255,255,.12); }
+.menu-admin a.activo { border-bottom-color: #fff; font-weight: 600; }
+
+.contenido.ancho { max-width: 1200px; }
+.contenido h1 { margin: 0 0 .25rem; font-size: 1.5rem; color: var(--primario); }
+.contenido h2 { margin: 0 0 .8rem; font-size: 1.1rem; color: var(--primario); }
+.contenido .alerta { margin-bottom: 1.2rem; }
+.alerta-ok { background: var(--ok-fondo); color: var(--ok); }
+
+.dos-columnas { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 1.2rem; align-items: start; }
+@media (max-width: 860px) { .dos-columnas { grid-template-columns: 1fr; } }
+
+.panel {
+    background: #fff; border: 1px solid var(--borde); border-radius: 8px;
+    padding: 1.2rem 1.4rem; margin-bottom: 1.2rem;
+}
+.panel label:first-child { margin-top: 0; }
+.ayuda { font-size: .82rem; color: #52606d; margin-top: .2rem; }
+.acciones { display: flex; gap: .6rem; margin-top: 1.4rem; flex-wrap: wrap; }
+.acciones button, .acciones a { width: auto; }
+
+a.boton, button.secundario {
+    display: inline-block; padding: .6rem 1rem; border-radius: 6px; text-decoration: none;
+    background: #fff; color: var(--primario); border: 1px solid var(--primario); font: inherit; cursor: pointer;
+}
+a.boton:hover, button.secundario:hover { background: #eaf1f8; }
+form button.secundario[type="submit"] { background: #fff; color: var(--primario); }
+form.busqueda, form.en-linea { display: flex; gap: .5rem; align-items: center; margin: 0; }
+form.busqueda { margin-bottom: .9rem; }
+form.busqueda > button[type="submit"], form.en-linea > button[type="submit"] { width: auto; margin-top: 0; }
+form.en-linea select { width: auto; padding: .3rem; }
+form.en-linea button { padding: .3rem .7rem; font-size: .85rem; }
+
+.tabla-caja { border: 1px solid var(--borde); border-radius: 8px; overflow-x: auto; background: #fff; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .55rem .7rem; text-align: left; border-bottom: 1px solid var(--borde); font-size: .92rem; vertical-align: middle; }
+thead th { background: #eaf1f8; color: var(--primario); font-size: .76rem; text-transform: uppercase; letter-spacing: .5px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.vacio { padding: 1.5rem; text-align: center; color: #52606d; }
+td.acciones-fila { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; border-bottom: 0; }
+tr:has(td.acciones-fila) td { border-bottom: 1px solid var(--borde); }
+
+.estado { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; background: #ececec; color: #555; }
+.estado-Activo, .estado-Activa { background: var(--ok-fondo); color: var(--ok); }
+.estado-Bloqueado, .estado-Bloqueada { background: var(--error-fondo); color: var(--error); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end; }
+.filtros > div { min-width: 170px; }
+.filtros label { margin-top: 0; }
+form.filtros > button[type="submit"] { width: auto; margin-top: 0; }
+.resumen-reporte { margin: .8rem 0; font-weight: 600; color: var(--primario); }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.tarjetas a {
+    display: block; background: #fff; border: 1px solid var(--borde); border-radius: 8px;
+    padding: 1.1rem 1.2rem; text-decoration: none; color: var(--texto);
+}
+.tarjetas a:hover { border-color: var(--primario); box-shadow: 0 2px 8px rgba(11,79,138,.12); }
+.tarjetas strong { display: block; color: var(--primario); margin-bottom: .3rem; }
+.tarjetas span { font-size: .88rem; color: #52606d; }
