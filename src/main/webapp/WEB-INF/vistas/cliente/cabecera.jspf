@@ -1,0 +1,28 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%-- Cabecera común de las páginas del módulo Cliente (Alan).
+     Cada página define antes: titulo y menu (cuentas | movimientos | transferir).
+     Reutiliza el encabezado común del proyecto (usuario, rol y "Cerrar sesión"). --%>
+<fmt:setLocale value="en_US" scope="request"/>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${titulo}"/> | Banco Académico UDB</title>
+    <link rel="stylesheet" href="${ctx}/css/estilos.css">
+    <link rel="stylesheet" href="${ctx}/css/cliente.css">
+</head>
+<body>
+<%@ include file="/WEB-INF/vistas/encabezado.jspf" %>
+<nav class="menu-cliente">
+    <a href="${ctx}/cliente/cuentas" class="${menu == 'cuentas' ? 'activo' : ''}">Mis cuentas</a>
+    <a href="${ctx}/cliente/movimientos" class="${menu == 'movimientos' ? 'activo' : ''}">Mis movimientos</a>
+    <a href="${ctx}/cliente/transferir" class="${menu == 'transferir' ? 'activo' : ''}">Transferir</a>
+</nav>
+<main class="contenido">
+<c:if test="${not empty mensajeTexto}">
+    <div class="alerta alerta-${mensajeTipo}" role="alert"><c:out value="${mensajeTexto}"/></div>
+</c:if>
